@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三、随堂实战：描述数据填空与改错练习（15 分钟）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            paper: '#FAF8F5',
+            surface: '#FFFFFF',
+            ink: '#0F172A',
+            line: '#E2E8F0',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FAF8F5;
+      color: #0F172A;
+      font-family: 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+    }
+    .blank-input {
+      border-bottom: 2px solid #94A3B8;
+      background-color: #F8FAFC;
+      transition: all 0.18s ease;
+    }
+    .blank-input:focus {
+      outline: none;
+      border-bottom-color: #0F766E;
+      background-color: #F0FDFA;
+    }
+    .tab-btn.is-active {
+      background-color: #0F766E;
+      color: #FFFFFF;
+      border-color: #0F766E;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- 顶部标题与分区切换 -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-line shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+            三、随堂实战：描述数据填空与改错练习（15 分钟）
+          </h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="overallScoreBadge" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-800 border border-slate-200">
+            正确统计：0 / 19 项
+          </span>
+          <button
+            type="button"
+            onclick="resetAll()"
+            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 active:scale-[0.99] transition"
+          >
+            清空重做
+          </button>
+        </div>
+      </div>
+
+      <!-- 分区标签切换 -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-0.5" role="tablist" aria-label="练习分区切换">
+        <button id="tab-all" type="button" onclick="switchView('all')" class="tab-btn is-active shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+          全部展示
+        </button>
+        <button id="tab-p1" type="button" onclick="switchView('p1')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+          练习 1：单句精准填空
+        </button>
+        <button id="tab-p2" type="button" onclick="switchView('p2')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+          练习 2：语篇综合填空
+        </button>
+        <button id="tab-p3" type="button" onclick="switchView('p3')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+          练习 3：火眼金睛改错
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 轻提示条 -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white text-xs sm:text-sm px-4 py-3 rounded-2xl shadow-lg border border-slate-700">
+    <span id="toastMessage">已批改</span>
+  </div>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 space-y-8">
+
+    <!-- =================================================================== -->
+    <!-- 练习 1：单句精准填空（共 6 题，每题 2 个填空或对应填空框）            -->
+    <!-- =================================================================== -->
+    <section id="section-p1" class="bg-surface rounded-2xl border border-line p-5 sm:p-7 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">练习 1：单句精准填空（锁定单一时间轴）</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            请根据每题的时间提示，用所给动词的正确时态与语态填空（第 1 题 1 个空，第 2–6 题各 2 个空）。
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="resetSection('p1')"
+            class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition"
+          >
+            重置本组
+          </button>
+          <button
+            type="button"
+            onclick="gradeSectionP1()"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white shadow-sm transition active:scale-[0.99]"
+          >
+            批改练习 1
+          </button>
+        </div>
+      </div>
+
+      <div id="p1List" class="space-y-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 练习 2：语篇综合填空（2010–2040，当前节点 2025 年，共 10 空）      -->
+    <!-- =================================================================== -->
+    <section id="section-p2" class="bg-surface rounded-2xl border border-line p-5 sm:p-7 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div class="space-y-1">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">练习 2：语篇综合填空（混合时间轴：过去 + 未来预测）</h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            题目背景：某折线图展示 2010 年至 2040 年某城市三种交通方式（私家车、公交、地铁）的日均通勤人数变化（<strong>假设当前统计节点为 2025 年</strong>）。请填入括号内动词的正确形式：
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="resetSection('p2')"
+            class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition"
+          >
+            重置本组
+          </button>
+          <button
+            type="button"
+            onclick="gradeSectionP2()"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white shadow-sm transition active:scale-[0.99]"
+          >
+            批改练习 2
+          </button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-6">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+          语篇填空题卡（共 10 空）
+        </div>
+        <p class="text-slate-800 leading-9 text-sm sm:text-base">
+          The line graph (1)
+          <input id="p2-1" type="text" placeholder="illustrate" aria-label="第1空" class="blank-input w-28 sm:w-32 px-2 py-0.5 rounded-t text-center font-medium text-slate-900" />
+          <span class="text-xs text-slate-500">(illustrate)</span>
+          changes in the daily number of commuters using three different modes of transport in a major city between 2010 and 2040. Overall, car usage (2)
+          <input id="p2-2" type="text" placeholder="dominate" aria-label="第2空" class="blank-input w-28 sm:w-32 px-2 py-0.5 rounded-t text-center font-medium text-slate-900" />
+          <span class="text-xs text-slate-500">(dominate)</span>
+          commuter travel in the past, whereas public transport—particularly the underground—(3)
+          <input id="p2-3" type="text" placeholder="forecast / become" aria-label="第3空" class="blank-input w-40 sm:w-48 px-2 py-0.5 rounded-t text-center font-medium text-slate-900" />
+          <span class="text-xs text-slate-500">(forecast / become)</span>
+          the primary choice in the coming decades. In 2010, private cars (4)
+          <input id="p2-4" type="text" placeholder="be" aria-label="第4空" class="blank-input w-24 sm:w-28 px-2 py-0.5 rounded-t text-center font-medium text-slate-900" />
+          <span class="text-xs text-slate-500">(be)</span>
+          by far the most popular option, with 400,000 daily users. This figure (5)
+          <input id="p2-5" type="text" placeholder="climb" aria-label="第5空" class="blank-input w-28 sm:w-32 px-2 py-0.5 rounded-t text-center font-medium text-slate-900" />
+          <span class="text-xs text-slate-500">(climb)</span>
+          steadily to a peak of 520,000 in 2020 before (6)
+          <input id="p2-6" type="text" placeholder="drop" aria-label="第6空" class="blank-input w-28 sm:w-32 px-2 py-0.5 rounded-t text-center font-medium text-slate-900" />
+          <span class="text-xs text-slate-500">(drop)</span>
+          slightly to 480,000 by 2025. Looking ahead, the number of car commuters (7)
+          <input id="p2-7" type="text" placeholder="project / fall" aria-label="第7空" class="blank-input w-40 sm:w-48 px-2 py-0.5 rounded-t text-center font-medium text-slate-900" />
+          <span class="text-xs text-slate-500">(project / fall)</span>
+          sharply to just 250,000 by 2040 as stricter congestion charges take effect. By contrast, underground ridership (8)
+          <input id="p2-8" type="text" placeholder="start" aria-label="第8空" class="blank-input w-28 sm:w-32 px-2 py-0.5 rounded-t text-center font-medium text-slate-900" />
+          <span class="text-xs text-slate-500">(start)</span>
+          at only 120,000 in 2010, and it (9)
+          <input id="p2-9" type="text" placeholder="grow" aria-label="第9空" class="blank-input w-32 sm:w-36 px-2 py-0.5 rounded-t text-center font-medium text-slate-900" />
+          <span class="text-xs text-slate-500">(grow)</span>
+          consistently over the past 15 years to reach 310,000. Over the next 15 years, this upward trend (10)
+          <input id="p2-10" type="text" placeholder="expect / continue" aria-label="第10空" class="blank-input w-40 sm:w-48 px-2 py-0.5 rounded-t text-center font-medium text-slate-900" />
+          <span class="text-xs text-slate-500">(expect / continue)</span>, with daily passenger numbers predicted to hit 550,000 in 2040.
+        </p>
+      </div>
+
+      <div id="p2Feedback" class="hidden space-y-2.5"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 练习 3：火眼金睛改错（共 4 题）                                     -->
+    <!-- =================================================================== -->
+    <section id="section-p3" class="bg-surface rounded-2xl border border-line p-5 sm:p-7 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">练习 3：火眼金睛改错（修复“时态混用”与“中式自造动词”）</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            找出下列句子中的时态或动词形式错误并改正（每句 1–2 处错误）。
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="resetSection('p3')"
+            class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition"
+          >
+            重置本组
+          </button>
+          <button
+            type="button"
+            onclick="gradeSectionP3()"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white shadow-sm transition active:scale-[0.99]"
+          >
+            批改练习 3
+          </button>
+        </div>
+      </div>
+
+      <div id="p3List" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // =====================================================================
+    // 练习题库与诊断解析规则
+    // =====================================================================
+    const p1Items = [
+      {
+        id: 1,
+        prefix: '1. The pie charts below',
+        suffix: 'the proportion of household expenditure in Japan and Malaysia in 2010.',
+        blanks: [
+          {
+            id: 'p1-1-a',
+            hint: 'compare',
+            accepted: ['compare'],
+            standard: 'compare',
+            diagnose: function (val) {
+              if (!val) return '未作答。引言段首句描述图表客观事实，应用一般现在时；主语 The pie charts 为复数，填 compare。';
+              if (val === 'compares') return '主谓单复数不一致：主语 The pie charts 为复数，不能加 -s，应为 compare。';
+              if (val === 'compared') return '时态与规则不符：引言段首句“图表展示某事”永远用一般现在时，不用过去式 compared。';
+              return '引言首句用一般现在时，且主语为复数，应填 compare。';
+            }
+          }
+        ],
+        explanation: '引言首句永远用一般现在时；主语 The pie charts 为复数，故用原形 compare。'
+      },
+      {
+        id: 2,
+        prefix: '2. According to the 2014 data, the monthly price change for zinc',
+        middle: 'from 1% in January to a peak of 3% in February, before',
+        suffix: 'to -1% in June.',
+        blanks: [
+          {
+            id: 'p1-2-a',
+            hint: 'rise',
+            accepted: ['rose'],
+            standard: 'rose',
+            diagnose: function (val) {
+              if (!val) return '未作答。2014 年为过去时间，第一空用一般过去式 rose。';
+              if (val === 'rises' || val === 'rise') return '时态与时间轴不符：2014 年为过去时间，不能用一般现在时，应改为过去式 rose。';
+              if (val === 'risen') return '谓语形式错误：此处作主句谓语，不能用过去分词 risen，应为 rose。';
+              return '2014 年数据需用一般过去式 rose。';
+            }
+          },
+          {
+            id: 'p1-2-b',
+            hint: 'fall',
+            accepted: ['falling'],
+            standard: 'falling',
+            diagnose: function (val) {
+              if (!val) return '未作答。介词 before 后接动词时应用动名词 falling。';
+              if (val === 'fell' || val === 'fall') return '非谓语形式错误：介词 before 后不能直接用谓语动词形式，应改为动名词 falling。';
+              return '介词 before 后需用动名词 falling。';
+            }
+          }
+        ],
+        explanation: '2014 年为过去时间，第一空用过去式 rose；第二空跟在介词 before 后，用动名词 falling。'
+      },
+      {
+        id: 3,
+        prefix: '3. In a typical week, British teenagers',
+        middle: 'roughly twice as much time on social media as they',
+        suffix: 'on reading books. （图表无具体年份）',
+        blanks: [
+          {
+            id: 'p1-3-a',
+            hint: 'spend',
+            accepted: ['spend'],
+            standard: 'spend',
+            diagnose: function (val) {
+              if (!val) return '未作答。无具体年份的常规调查图（in a typical week），用一般现在时 spend。';
+              if (val === 'spent') return '时态与时间轴不符：图表无具体年份且为常规习惯（in a typical week），不应误用过去式 spent，应为 spend。';
+              return '主语 British teenagers 为复数，一般现在时用 spend。';
+            }
+          },
+          {
+            id: 'p1-3-b',
+            hint: 'do',
+            accepted: ['do'],
+            standard: 'do',
+            diagnose: function (val) {
+              if (!val) return '未作答。主语 they 为复数，一般现在时替代动词用 do。';
+              if (val === 'did') return '时态与时间轴不符：常规状态用一般现在时，they 后应填 do。';
+              return '主语 they 为复数，一般现在时填 do。';
+            }
+          }
+        ],
+        explanation: '无具体年份的常规调查图，全篇锁定一般现在时；复数主语后均用原形 spend / do。'
+      },
+      {
+        id: 4,
+        prefix: '4. Between 1995 and 2015, the number of international students in Australia',
+        middle: 'a dramatic surge, and it',
+        suffix: 'nearly 500,000 by the end of the period.',
+        blanks: [
+          {
+            id: 'p1-4-a',
+            hint: 'experience',
+            accepted: ['experienced'],
+            standard: 'experienced',
+            diagnose: function (val) {
+              if (!val) return '未作答。Between 1995 and 2015 为纯过去时间段，用一般过去式 experienced。';
+              return '1995–2015 为过去时间段，此处应使用一般过去式 experienced。';
+            }
+          },
+          {
+            id: 'p1-4-b',
+            hint: 'reach',
+            accepted: ['reached'],
+            standard: 'reached',
+            diagnose: function (val) {
+              if (!val) return '未作答。并列过去动作应使用一般过去式 reached。';
+              return '与前文保持一致，1995–2015 过去时段动作应填 reached。';
+            }
+          }
+        ],
+        explanation: 'Between 1995 and 2015 为纯过去时间段，两个并列动作均用一般过去时 experienced 和 reached。'
+      },
+      {
+        id: 5,
+        prefix: '5. Since 2015, the percentage of electric vehicles in Norway',
+        middle: 'substantially, and it now',
+        suffix: 'for the majority of new car sales.',
+        blanks: [
+          {
+            id: 'p1-5-a',
+            hint: 'grow',
+            accepted: ['has grown'],
+            standard: 'has grown',
+            diagnose: function (val) {
+              if (!val) return '未作答。Since 2015 延续至今，主语为单数 the percentage，用现在完成时 has grown。';
+              if (val === 'grew') return '时间状语标志提示：带有 Since 2015 且延续至今，宜用现在完成时 has grown，而非单一过去式 grew。';
+              if (val === 'have grown') return '主谓单复数不一致：中心词是单数 the percentage，助动词应用 has（has grown）。';
+              return 'Since + 过去时间延续至今，用现在完成时 has grown。';
+            }
+          },
+          {
+            id: 'p1-5-b',
+            hint: 'account',
+            accepted: ['accounts'],
+            standard: 'accounts',
+            diagnose: function (val) {
+              if (!val) return '未作答。now 描写当前状态，主语 it 为单数，用 accounts。';
+              if (val === 'account') return '主谓单复数不一致：now 引导一般现在时，主语 it 为第三人称单数，应加 -s 写成 accounts。';
+              return 'now 描写当前状态，单数主语 it 后填 accounts。';
+            }
+          }
+        ],
+        explanation: '第一空有 Since 2015 延续至今，用现在完成时 has grown；第二空有 now 描写当前状态，用一般现在时第三人称单数 accounts。'
+      },
+      {
+        id: 6,
+        prefix: '6. By 2040, global demand for clean water',
+        middle: 'by nearly 40%, while freshwater reserves',
+        suffix: 'in several arid regions.',
+        blanks: [
+          {
+            id: 'p1-6-a',
+            hint: 'expect / increase',
+            accepted: ['is expected to increase', 'will increase', 'is going to increase'],
+            standard: 'is expected to increase',
+            diagnose: function (val) {
+              if (!val) return '未作答。By 2040 为未来预测，demand 为不可数名词作单数主语，用 is expected to increase。';
+              if (val.includes('are expected')) return '主谓单复数不一致：global demand 为不可数单数，应用 is expected to increase。';
+              return '2040 年为未来预测，单数主语 demand 推荐用 is expected to increase。';
+            }
+          },
+          {
+            id: 'p1-6-b',
+            hint: 'project / decline',
+            accepted: ['are projected to decline', 'will decline', 'are going to decline'],
+            standard: 'are projected to decline',
+            diagnose: function (val) {
+              if (!val) return '未作答。reserves 为复数名词，2040 年未来预测用 are projected to decline。';
+              if (val.includes('is projected')) return '主谓单复数不一致：freshwater reserves 为复数，应用 are projected to decline。';
+              return '2040 年为未来预测，复数主语 reserves 推荐用 are projected to decline。';
+            }
+          }
+        ],
+        explanation: '2040 年为未来预测时间；注意主语单复数：demand 为不可数单数用 is expected to increase，reserves 为复数用 are projected to decline。'
+      }
+    ];
+
+    const p2Items = {
+      1: {
+        accepted: ['illustrates', 'shows', 'compares'],
+        standard: 'illustrates',
+        reason: '引言段首句描述图表客观事实，用一般现在时；主语 The line graph 为单数，填 illustrates。'
+      },
+      2: {
+        accepted: ['dominated'],
+        standard: 'dominated',
+        reason: 'in the past 指向过去阶段，用一般过去时 dominated。'
+      },
+      3: {
+        accepted: ['is forecast to become', 'is projected to become', 'is expected to become', 'will become'],
+        standard: 'is forecast to become',
+        reason: 'in the coming decades 为未来预测，主语为单数，用 is forecast to become。'
+      },
+      4: {
+        accepted: ['were'],
+        standard: 'were',
+        reason: 'In 2010 为过去时间，主语 private cars 为复数，be 动词用 were。'
+      },
+      5: {
+        accepted: ['climbed'],
+        standard: 'climbed',
+        reason: '2020 年为过去年份，描述过去趋势用一般过去时 climbed。'
+      },
+      6: {
+        accepted: ['dropping'],
+        standard: 'dropping',
+        reason: '介词 before 后接动名词 dropping。'
+      },
+      7: {
+        accepted: ['is projected to fall', 'is expected to fall', 'is forecast to fall', 'will fall'],
+        standard: 'is projected to fall',
+        reason: 'Looking ahead ... by 2040 为未来预测，主语 the number of car commuters 为单数，用 is projected to fall。'
+      },
+      8: {
+        accepted: ['started'],
+        standard: 'started',
+        reason: 'In 2010 为纯过去时间，用一般过去时 started。'
+      },
+      9: {
+        accepted: ['has grown'],
+        standard: 'has grown',
+        reason: 'over the past 15 years（2010 至当前 2025 的跨度）用现在完成时 has grown。'
+      },
+      10: {
+        accepted: ['is expected to continue', 'is projected to continue', 'is forecast to continue', 'will continue'],
+        standard: 'is expected to continue',
+        reason: 'Over the next 15 years 为未来预测时间，主语 this upward trend 为单数，用 is expected to continue。'
+      }
+    };
+
+    const p3Items = [
+      {
+        id: 1,
+        flawed: 'In 2014, copper starts at 2% and then it were be increase to 1% in July.',
+        standard: 'In 2014, copper started at 2% and then it increased to 1% in July.',
+        requiredAny: ['started', 'increased'],
+        explanation: '错误点：① starts 应改为过去式 started（2014 年为过去时间）；② it were be increase 属于自造不存在的被动结构，且 increase 作“上升”讲为不及物动词，应直接改为 increased。'
+      },
+      {
+        id: 2,
+        flawed: 'The bar chart showed the percentage of people who own a smartphone in 2020.',
+        standard: 'The bar chart shows the percentage of people who owned a smartphone in 2020.',
+        requiredAny: ['shows', 'owned'],
+        explanation: '错误点：① 引言“图表展示……”应用一般现在时 shows（不能用 showed）；② 定语从句描述 2020 年过去状态，own 应改为过去式 owned。'
+      },
+      {
+        id: 3,
+        flawed: 'From 2005 to 2020, online sales rise dramatically, while traditional retail stores losing customers.',
+        standard: 'From 2005 to 2020, online sales rose dramatically, while traditional retail stores lost customers.',
+        requiredAny: ['rose', 'lost'],
+        explanation: '错误点：From 2005 to 2020 为过去时间段，两个分句均需用一般过去时。rise 应改为 rose，losing 不能单独作谓语，应改为 lost。'
+      },
+      {
+        id: 4,
+        flawed: 'In 2050, the proportion of urban residents will increased to 75% worldwide.',
+        standard: 'In 2050, the proportion of urban residents is projected to increase (或 will increase) to 75% worldwide.',
+        requiredAny: ['projected to increase', 'will increase'],
+        explanation: '错误点：情态动词 will 后必须接动词原形，不能用过去式 increased；雅思学术表达更推荐 is projected to increase。'
+      }
+    ];
+
+    // =====================================================================
+    // 渲染与交互控制
+    // =====================================================================
+    function renderP1() {
+      const container = document.getElementById('p1List');
+      container.innerHTML = p1Items.map(item => {
+        let html = `${item.prefix} `;
+        if (item.blanks.length === 1) {
+          const b = item.blanks[0];
+          html += `<input id="${b.id}" type="text" placeholder="${b.hint}" class="blank-input w-28 sm:w-32 px-2 py-0.5 rounded-t text-center font-medium text-slate-900" /> <span class="text-xs text-slate-500">(${b.hint})</span> ${item.suffix}`;
+        } else {
+          const b0 = item.blanks[0];
+          const b1 = item.blanks[1];
+          html += `<input id="${b0.id}" type="text" placeholder="${b0.hint}" class="blank-input w-32 sm:w-44 px-2 py-0.5 rounded-t text-center font-medium text-slate-900" /> <span class="text-xs text-slate-500">(${b0.hint})</span> ${item.middle} <input id="${b1.id}" type="text" placeholder="${b1.hint}" class="blank-input w-32 sm:w-44 px-2 py-0.5 rounded-t text-center font-medium text-slate-900" /> <span class="text-xs text-slate-500">(${b1.hint})</span> ${item.suffix}`;
+        }
+
+        return `
+          <div class="rounded-xl border border-slate-200 p-4 bg-white space-y-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
+              <p class="text-slate-800 leading-8 text-sm sm:text-base flex-1">${html}</p>
+              <button
+                type="button"
+                onclick="gradeSingleP1(${item.id})"
+                class="shrink-0 self-start px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition"
+              >
+                批改第 ${item.id} 题
+              </button>
+            </div>
+            <div id="p1-fb-${item.id}" class="hidden text-xs sm:text-sm rounded-lg p-3 border"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderP3() {
+      const container = document.getElementById('p3List');
+      container.innerHTML = p3Items.map(item => `
+        <div class="rounded-xl border border-slate-200 p-4 bg-white space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <p class="text-sm sm:text-base text-slate-800 font-medium">
+              <span class="font-bold text-slate-900">${item.id}.</span> ${item.flawed}
+            </p>
+            <button
+              type="button"
+              onclick="gradeSingleP3(${item.id})"
+              class="shrink-0 self-start px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition"
+            >
+              批改第 ${item.id} 题
+            </button>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <label for="p3-input-${item.id}" class="text-sm font-semibold text-slate-700 shrink-0">改正：</label>
+            <input
+              id="p3-input-${item.id}"
+              type="text"
+              placeholder="输入修改后的句子..."
+              class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+            />
+          </div>
+          <div id="p3-fb-${item.id}" class="hidden text-xs sm:text-sm rounded-lg p-3 border"></div>
+        </div>
+      `).join('');
+    }
+
+    function normalize(str) {
+      return (str || '')
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, ' ')
+        .replace(/[.,;!?]+$/g, '');
+    }
+
+    function setInputResultStyle(el, ok) {
+      el.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-500', 'bg-rose-50', 'text-rose-900');
+      if (ok) {
+        el.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+      } else {
+        el.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+      }
+    }
+
+    function clearInputResultStyle(el) {
+      el.value = '';
+      el.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-500', 'bg-rose-50', 'text-rose-900');
+    }
+
+    function gradeSingleP1(id, silent = false) {
+      const item = p1Items.find(x => x.id === id);
+      const fb = document.getElementById(`p1-fb-${id}`);
+      let allOk = true;
+      const lines = [];
+
+      item.blanks.forEach((b, idx) => {
+        const inputEl = document.getElementById(b.id);
+        const raw = inputEl.value.trim();
+        const norm = normalize(raw);
+        const ok = b.accepted.some(a => normalize(a) === norm);
+        setInputResultStyle(inputEl, ok);
+        if (!ok) allOk = false;
+
+        lines.push(
+          `<div><strong>第 ${idx + 1} 空（${b.hint}）：</strong>标准答案 <span class="font-bold underline text-teal-900">${b.standard}</span> ` +
+          `${ok ? '<span class="text-emerald-700 font-semibold">✓ 正确</span>' : `<span class="text-rose-700 font-semibold">✗ 你的作答：${raw || '未填'}</span>`}` +
+          `${!ok ? `<div class="text-rose-800 mt-0.5">错误原因：${b.diagnose(norm)}</div>` : ''}</div>`
+        );
+      });
+
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
+      fb.classList.add(allOk ? 'bg-emerald-50' : 'bg-rose-50', allOk ? 'border-emerald-200' : 'border-rose-200', allOk ? 'text-emerald-900' : 'text-rose-900');
+      fb.innerHTML = `<div class="space-y-1.5">${lines.join('')}<div class="text-slate-700 pt-1 border-t border-black/5"><strong>解析：</strong>${item.explanation}</div></div>`;
+
+      updateOverallScore();
+      if (!silent) showToast(`练习 1 第 ${id} 题已批改`);
+    }
+
+    function gradeSectionP1() {
+      p1Items.forEach(item => gradeSingleP1(item.id, true));
+      updateOverallScore();
+      showToast('已完成练习 1 全部批改');
+    }
+
+    function gradeSectionP2() {
+      const fbBox = document.getElementById('p2Feedback');
+      let rightCount = 0;
+      const cards = [];
+
+      for (let i = 1; i <= 10; i++) {
+        const meta = p2Items[i];
+        const inputEl = document.getElementById(`p2-${i}`);
+        const raw = inputEl.value.trim();
+        const norm = normalize(raw);
+        const ok = meta.accepted.some(a => normalize(a) === norm);
+        setInputResultStyle(inputEl, ok);
+        if (ok) rightCount++;
+
+        cards.push(`
+          <div class="p-3 rounded-xl border ${ok ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'} text-xs sm:text-sm space-y-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-slate-900">(${i}) 标准答案：<span class="text-teal-800 underline">${meta.standard}</span></span>
+              <span class="font-semibold ${ok ? 'text-emerald-700' : 'text-rose-700'}">${ok ? '✓ 正确' : `✗ 你的作答：${raw || '未填'}`}</span>
+            </div>
+            <p class="text-slate-700 leading-relaxed">
+              ${!ok ? `<strong class="text-rose-800">错误提示：</strong>你的作答与该时间轴/语法结构不匹配。` : ''}
+              <strong>解析：</strong>${meta.reason}
+            </p>
+          </div>
+        `);
+      }
+
+      fbBox.classList.remove('hidden');
+      fbBox.innerHTML = `
+        <div class="p-3.5 rounded-xl bg-slate-900 text-white text-sm font-semibold flex items-center justify-between">
+          <span>练习 2 批改结果：答对 ${rightCount} / 10 空</span>
+          <span class="text-teal-300 text-xs">当前统计节点：2025 年</span>
+        </div>
+        <div class="grid md:grid-cols-2 gap-2.5">${cards.join('')}</div>
+      `;
+      updateOverallScore();
+      showToast(`练习 2 批改完成：${rightCount} / 10 空正确`);
+    }
+
+    function gradeSingleP3(id, silent = false) {
+      const item = p3Items.find(x => x.id === id);
+      const inputEl = document.getElementById(`p3-input-${id}`);
+      const fb = document.getElementById(`p3-fb-${id}`);
+      const raw = inputEl.value.trim();
+      const norm = normalize(raw);
+      const ok = item.requiredAny.some(kw => norm.includes(kw.toLowerCase()));
+
+      setInputResultStyle(inputEl, ok);
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
+      fb.classList.add(ok ? 'bg-emerald-50' : 'bg-rose-50', ok ? 'border-emerald-200' : 'border-rose-200', ok ? 'text-emerald-900' : 'text-rose-900');
+
+      fb.innerHTML = `
+        <div class="space-y-1">
+          <div class="font-semibold text-slate-900">参考改正：${item.standard}</div>
+          ${!ok ? `<div class="text-rose-800">你的作答：${raw || '未填'}（未包含核心修正形式）</div>` : ''}
+          <div class="text-slate-700 leading-relaxed"><strong>错误解析：</strong>${item.explanation}</div>
+        </div>
+      `;
+      updateOverallScore();
+      if (!silent) showToast(`练习 3 第 ${id} 题已批改`);
+    }
+
+    function gradeSectionP3() {
+      p3Items.forEach(item => gradeSingleP3(item.id, true));
+      updateOverallScore();
+      showToast('已完成练习 3 全部批改');
+    }
+
+    function updateOverallScore() {
+      let c1 = 0;
+      p1Items.forEach(item => {
+        item.blanks.forEach(b => {
+          const el = document.getElementById(b.id);
+          if (el && el.classList.contains('border-emerald-500')) c1++;
+        });
+      });
+
+      let c2 = 0;
+      for (let i = 1; i <= 10; i++) {
+        const el = document.getElementById(`p2-${i}`);
+        if (el && el.classList.contains('border-emerald-500')) c2++;
+      }
+
+      let c3 = 0;
+      p3Items.forEach(item => {
+        const el = document.getElementById(`p3-input-${item.id}`);
+        if (el && el.classList.contains('border-emerald-500')) c3++;
+      });
+
+      document.getElementById('overallScoreBadge').textContent = `正确统计：${c1 + c2 + c3} / 25 项`;
+    }
+
+    function resetSection(sec) {
+      if (sec === 'p1') {
+        p1Items.forEach(item => {
+          item.blanks.forEach(b => clearInputResultStyle(document.getElementById(b.id)));
+          document.getElementById(`p1-fb-${item.id}`).classList.add('hidden');
+        });
+      } else if (sec === 'p2') {
+        for (let i = 1; i <= 10; i++) {
+          clearInputResultStyle(document.getElementById(`p2-${i}`));
+        }
+        document.getElementById('p2Feedback').classList.add('hidden');
+      } else if (sec === 'p3') {
+        p3Items.forEach(item => {
+          clearInputResultStyle(document.getElementById(`p3-input-${item.id}`));
+          document.getElementById(`p3-fb-${item.id}`).classList.add('hidden');
+        });
+      }
+      updateOverallScore();
+      showToast('已重置该组练习');
+    }
+
+    function resetAll() {
+      resetSection('p1');
+      resetSection('p2');
+      resetSection('p3');
+      showToast('已清空所有作答');
+    }
+
+    function switchView(mode) {
+      ['all', 'p1', 'p2', 'p3'].forEach(m => {
+        document.getElementById(`tab-${m}`).classList.toggle('is-active', m === mode);
+      });
+      document.getElementById('section-p1').classList.toggle('hidden', !(mode === 'all' || mode === 'p1'));
+      document.getElementById('section-p2').classList.toggle('hidden', !(mode === 'all' || mode === 'p2'));
+      document.getElementById('section-p3').classList.toggle('hidden', !(mode === 'all' || mode === 'p3'));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.add('hidden'), 2500);
+    }
+
+    renderP1();
+    renderP3();
+  </script>
+</body>
+</html>
